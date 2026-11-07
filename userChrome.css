@@ -1,6 +1,7 @@
 :root {
 	&[uidensity="compact"] {
-		--tab-min-height: 20px !important;
+		--tab-min-height: 16px !important;
+		--tab-block-margin: 0px !important;
 	}
 }
 
@@ -37,7 +38,7 @@
 }
 
 #navigator-toolbox:is(:hover, :focus-within) #nav-bar {
-	top: 32px !important;
+	top: 100% !important;
 	opacity: 1 !important;
 }
 
@@ -63,6 +64,10 @@
 
 .tab-background {
 	min-height: 0 !important;
+}
+
+.tab-label {
+	line-height: 1.2 !important;
 }
 
 .tab-text {
