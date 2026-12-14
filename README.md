@@ -2,6 +2,8 @@
 
 MinimalFox is a minimalist user style focused on reducing screen clutter while keeping Firefox simple and usable.
 
+The URL bar appears only on tab strip hover or keyboard focus. Split tabs use the same size as regular tabs.
+
 <p align="center">
   <img src="icon.png" alt="MinimalFox Icon" width="100" height="100">
 </p>

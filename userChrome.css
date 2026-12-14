@@ -30,6 +30,8 @@
 	overflow: hidden !important;
 	z-index: 9999 !important;
 	opacity: 0 !important;
+	/* The hidden bar is taller than the tab strip; without this it catches hover over page content. */
+	pointer-events: none !important;
 }
 
 #urlbar {
@@ -37,12 +39,18 @@
 	pointer-events: none !important;
 }
 
-#navigator-toolbox:is(:hover, :focus-within) #nav-bar {
-	top: 100% !important;
-	opacity: 1 !important;
+/* Firefox sets pointer-events: auto here for persistent search terms. */
+#navigator-toolbox:not(:has(#TabsToolbar:hover, #nav-bar:hover), :focus-within) #identity-permission-box {
+	pointer-events: none !important;
 }
 
-#navigator-toolbox:is(:hover, :focus-within) #urlbar {
+#navigator-toolbox:is(:has(#TabsToolbar:hover, #nav-bar:hover), :focus-within) #nav-bar {
+	top: 100% !important;
+	opacity: 1 !important;
+	pointer-events: auto !important;
+}
+
+#navigator-toolbox:is(:has(#TabsToolbar:hover, #nav-bar:hover), :focus-within) #urlbar {
 	opacity: 1 !important;
 	pointer-events: auto !important;
 }
@@ -77,6 +85,23 @@
 /* Make tabs wide */
 .tabbrowser-tab[fadein] {
 	max-width: 100vw !important;
+}
+
+/* Give the split grid two regular tab widths. */
+#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper:not(tab-group[collapsed] > :not([hasactivetab])) {
+	--split-view-padding-block: 0px !important;
+	flex: 200 200 !important;
+	min-width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+
+	.tab-background {
+		margin-inline: 0 !important;
+	}
+
+	.tab-content {
+		padding-inline: var(--tab-inline-padding) !important;
+	}
 }
 
 /* Center tab icon + tighten label width */
